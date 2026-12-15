@@ -1,0 +1,68 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>تجربة الدفع</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; line-height: 1.8; }
+        label, input, button { display: block; width: 100%; box-sizing: border-box; }
+        input, button { padding: 10px; margin: 8px 0 16px; font: inherit; }
+        .note, .result { border: 1px solid #777; padding: 12px; margin: 16px 0; }
+    </style>
+</head>
+<body>
+    <h1>تجربة دفع محلية</h1>
+    <p class="note">هذه محاكاة منفصلة عن ElectroShop. لا تتصل بـ JoPACC ولا تخصم أي مبلغ.</p>
+
+    <form id="paymentForm">
+        @Html.AntiForgeryToken()
+        <label for="phone">رقم تجريبي</label>
+        <input id="phone" type="text" inputmode="numeric" autocomplete="off"
+               pattern="[0-9]{8,15}" required placeholder="0791234567" />
+        <p>المبلغ التجريبي: 1 دينار</p>
+        <button id="payButton" type="submit">جرّب الدفع</button>
+    </form>
+
+    <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+
+    <script>
+        const form = document.getElementById("paymentForm");
+        const button = document.getElementById("payButton");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            button.disabled = true;
+            result.hidden = true;
+
+            try {
+                const response = await fetch("/demo/pay", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "RequestVerificationToken": document.querySelector(
+                            'input[name="__RequestVerificationToken"]'
+                        ).value
+                    },
+                    body: JSON.stringify({ phone: document.getElementById("phone").value })
+                });
+
+                const data = await response.json();
+                result.textContent = response.ok
+                    ? `${data.status}. رقم التجربة: ${data.reference}. لم يحدث دفع حقيقي.`
+                    : data.error || "تعذرت التجربة.";
+            } catch {
+                result.textContent = "تعذر الاتصال بالخادم المحلي.";
+            } finally {
+                result.hidden = false;
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

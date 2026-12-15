@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "name": "Motorola Moto G31",
+    "description": "A smartphone for everyday use with a clear display and reliable battery.",
+    "price": 120,
+    "category": "Smartphones",
+    "color": "Black",
+    "image": "/images/smartphones/smartphone-moto-g31.jpg",
+    "isAvailable": true,
+    "discount": 0
+  },
+  {
+    "id": 2,
+    "name": "Motorola Moto G7 Plus",
+    "description": "A smartphone for everyday use with a clear display and reliable battery.",
+    "price": 155,
+    "category": "Smartphones",
+    "color": "Silver",
+    "image": "/images/smartphones/smartphone-moto-g7-plus.jpg",
+    "isAvailable": true,
+    "discount": 5
+  },
+  {
+    "id": 3,
+    "name": "Blackview A60",
+    "description": "A smartphone for everyday use with a clear display and reliable battery.",
+    "price": 190,
+    "category": "Smartphones",
+    "color": "Blue",
+    "image": "/images/smartphones/smartphone-blackview-a60.jpg",
+    "isAvailable": true,
+    "discount": 10
+  },
+  {
+    "id": 4,
+    "name": "Samsung Galaxy A31",
+    "description": "A smartphone for everyday use with a clear display and reliable battery.",
+    "price": 225,
+    "category": "Smartphones",
+    "color": "White",
+    "image": "/images/smartphones/smartphone-galaxy-a31.jpg",
+    "isAvailable": true,
+    "discount": 0
+  },
+  {
+    "id": 5,
+    "name": "Samsung Galaxy A42",
+    "description": "A smartphone for everyday use with a clear display and reliable battery.",
+    "price": 260,
+    "category": "Smartphones",
+    "color": "Black",
+    "image": "/images/smartphones/smartphone-galaxy-a42.jpg",
+    "isAvailable": true,
+    "discount": 15
+  },
+  {
+    "id": 6,
+    "name": "Samsung Galaxy A32",
+    "description": "A smartphone for everyday use with a clear display and reliable battery.",
+    "price": 295,
+    "category": "Smartphones",
+    "color": "Silver",
+    "image": "/images/smartphones/smartphone-galaxy-a32.jpg",
+    "isAvailable": true,
+    "discount": 0
+  },
+  {
+    "id": 7,
+    "name": "Samsung Galaxy S22+",
+    "description": "A smartphone for everyday use with a clear display and reliable battery.",
+    "price": 330,
+    "category": "Smartphones",
+    "color": "Blue",
+    "image": "/images/smartphones/smartphone-galaxy-s22-plus.jpg",
+    "isAvailable": true,
+    "discount": 5
+  },
+  {
+    "id": 8,
+    "name": "Samsung Galaxy S22 Ultra",
+    "description": "A smartphone for everyday use with a clear display and reliable battery.",
+    "price": 365,
+    "category": "Smartphones",
+    "color": "White",
+    "image": "/images/smartphones/smartphone-galaxy-s22-ultra.jpg",
+    "isAvailable": false,
+    "discount": 10
+  },
+  {
+    "id": 9,
+    "name": "Apple iPhone 5",
+    "description": "A smartphone for everyday use with a clear display and reliable battery.",
+    "price": 400,
+    "category": "Smartphones",
+    "color": "Black",
+    "image": "/images/smartphones/smartphone-iphone-5.jpg",
+    "isAvailable": true,
+    "discount": 0
+  },
+  {
+    "id": 10,
+    "name": "Xiaomi 14 Pro",
+    "description": "A smartphone for everyday use with a clear display and reliable battery.",
+    "price": 435,
+    "category": "Smartphones",
+    "color": "Silver",
+    "image": "/images/smartphones/smartphone-xiaomi.jpg",
+    "isAvailable": true,
+    "discount": 15
+  },
+  {
+    "id": 11,
+    "name": "ASUS Vivobook X556UQ",
+    "description": "A laptop for study and work with a comfortable keyboard and portable design.",
+    "price": 350,
+    "category": "Laptops",
+    "color": "Silver",
+    "image": "/images/laptops/laptop-asus-vivobook.jpg",
+    "isAvailable": true,
+    "discount": 0
+  },
+  {
+    "id": 12,
+    "name": "HP Pavilion dv2000",
+    "description": "A laptop for study and work with a comfortable keyboard and portable design.",
+    "price": 415,
+    "category": "Laptops",
+    "color": "Black",
+    "image": "/images/laptops/laptop-hp-pavilion.jpg",
+    "isAvailable": true,
+    "discount": 10
+  },
+  {
+    "id": 13,
+    "name": "Lenovo G500s",
+    "description": "A laptop for study and work with a comfortable keyboard and portable design.",
+    "price": 480,
+    "category": "Laptops",
+    "color": "Gray",
+    "image": "/images/laptops/laptop-lenovo-g500s.jpg",
+    "isAvailable": true,
+    "discount": 0
+  },
+  {
+    "id": 14,
+    "name": "Lenovo IdeaPad 320",
+    "description": "A laptop for study and work with a comfortable keyboard and portable design.",
+    "price": 545,
+    "category": "Laptops",
+    "color": "Blue",
+    "image": "/images/laptops/laptop-lenovo-ideapad.jpg",
+    "isAvailable": true,
+    "discount": 5
+  },
+  {
+    "id": 15,
+    "name": "MacBook Air",
+    "description": "A laptop for study and work with a comfortable keyboard and portable design.",
+    "price": 610,
+    "category": "Laptops",
+    "color": "Silver",
+    "image": "/images/laptops/laptop-macbook-air.jpg",
+    "isAvailable": true,
+    "discount": 15
+  },
+  {
+    "id": 16,
+    "name": "MacBook Pro",
+    "description": "A laptop for study and work with a comfortable keyboard and portable design.",
+    "price": 675,
+    "category": "Laptops",
+    "color": "Black",
+    "image": "/images/laptops/laptop-macbook-pro.jpg",
+    "isAvailable": true,
+    "discount": 0
+  },
+  {
+    "id": 17,
+    "name": "ThinkPad T410",
+    "description": "A laptop for study and work with a comfortable keyboard and portable design.",
+    "price": 740,
+    "category": "Laptops",
+    "color": "Gray",
+    "image": "/images/laptops/laptop-thinkpad-t410.jpg",
+    "isAvailable": false,
+    "discount": 10
+  },
+  {
+    "id": 18,
+    "name": "Toshiba Satellite Pro",
+    "description": "A laptop for study and work with a comfortable keyboard and portable design.",
+    "price": 805,
+    "category": "Laptops",
+    "color": "Blue",
+    "image": "/images/laptops/laptop-toshiba-satellite.jpg",
+    "isAvailable": true,
+    "discount": 0
+  },
+  {
+    "id": 19,
+    "name": "System76 Laptop",
+    "description": "A laptop for study and work with a comfortable keyboard and portable design.",
+    "price": 870,
+    "category": "Laptops",
+    "color": "Silver",
+    "image": "/images/laptops/laptop-system76.jpg",
+    "isAvailable": true,
+    "discount": 5
+  },
+  {
+    "id": 20,
+    "name": "Acer Aspire One",
+    "description": "A laptop for study and work with a comfortable keyboard and portable design.",
+    "price": 935,
+    "category": "Laptops",
+    "color": "Black",
+    "image": "/images/laptops/laptop-acer-aspire.jpg",
+    "isAvailable": true,
+    "discount": 15
+  }
+]

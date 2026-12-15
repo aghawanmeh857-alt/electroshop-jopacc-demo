@@ -1,0 +1,87 @@
+<h2 class="mb-4">Our Products</h2>
+
+@if (category()) {
+    <p class="mb-3">
+        Category: {{ category() }}
+        <a routerLink="/products">Show all products</a>
+    </p>
+}
+
+<div class="d-flex flex-wrap gap-3 mb-4">
+    <div class="d-flex flex-column gap-1">
+        <label for="product-search">Search products</label>
+        <input id="product-search" type="search" placeholder="Search products"
+            (input)="searchTerm.set($any($event.target).value)">
+    </div>
+
+    <div class="d-flex flex-column gap-1">
+        <label for="price-sort">Sort by price</label>
+        <select id="price-sort" (change)="sortOrder.set($any($event.target).value)">
+            <option value="default">Default order</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+    </div>
+
+    <div class="d-flex flex-column gap-1">
+        <label for="color-filter">Color</label>
+        <select id="color-filter" (change)="selectedColor.set($any($event.target).value)">
+            <option value="">All colors</option>
+            @for (color of colors(); track color) {
+                <option [value]="color">{{ color }}</option>
+            }
+        </select>
+    </div>
+
+    <div class="d-flex flex-column gap-1">
+        <label for="min-price">Min price (JOD)</label>
+        <input id="min-price" type="number" min="0" step="1"
+            (input)="setMinPrice($any($event.target).value)">
+    </div>
+
+    <div class="d-flex flex-column gap-1">
+        <label for="max-price">Max price (JOD)</label>
+        <input id="max-price" type="number" min="0" step="1"
+            (input)="setMaxPrice($any($event.target).value)">
+    </div>
+
+    <label class="d-flex align-items-center gap-2">
+        <input type="checkbox" (change)="availableOnly.set($any($event.target).checked)">
+        Available only
+    </label>
+
+    <label class="d-flex align-items-center gap-2">
+        <input type="checkbox" (change)="discountedOnly.set($any($event.target).checked)">
+        Discounted only
+    </label>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @for (product of filteredProducts(); track product.id) {
+        <div class="col">
+            <div class="border rounded-0 p-3 h-100">
+                <img class="d-block mb-3" [src]="product.image" [alt]="product.name">
+                <h3 class="mb-2">{{ product.name }}</h3>
+                <p class="mb-1">Price: {{ product.price }} JOD</p>
+                <p class="mb-1">Category: {{ product.category }}</p>
+                <p class="mb-1">Color: {{ product.color }}</p>
+                <a [routerLink]="['/product', product.id]">View Details</a>
+
+                @if (product.isAvailable) {
+                    <p class="mb-1">In Stock</p>
+                } @else {
+                    <p class="mb-1">Out of Stock</p>
+                }
+
+                @if (product.discount > 0) {
+                    <p class="mb-1">Discount: {{ product.discount }}%</p>
+                    <p class="mb-1">Final Price: {{ getDiscountedPrice(product) }} JOD</p>
+                } @else {
+                    <p class="mb-1">No Discount</p>
+                }
+            </div>
+        </div>
+    } @empty {
+        <p class="col">No products match these filters.</p>
+    }
+</div>

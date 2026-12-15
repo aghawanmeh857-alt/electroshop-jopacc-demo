@@ -1,0 +1,47 @@
+<h2 class="mb-4">Checkout</h2>
+
+@if (cartService.items().length === 0) {
+    <p>Your cart is empty.</p>
+    <a routerLink="/products">Browse products</a>
+} @else {
+    <section class="mb-4">
+        <h3 class="mb-3">Order Summary</h3>
+
+        <div class="border rounded-0 p-3">
+            @for (item of cartService.items(); track item.product.id) {
+                <div class="d-flex justify-content-between gap-3 mb-2">
+                    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                    <span>
+                        {{ cartService.getUnitPrice(item.product) * item.quantity | number:'1.2-2' }} JOD
+                    </span>
+                </div>
+            }
+
+            <hr>
+
+            <p class="d-flex justify-content-between gap-3 mb-0">
+                <strong>Total</strong>
+                <strong>{{ cartService.total() | number:'1.2-2' }} JOD</strong>
+            </p>
+        </div>
+    </section>
+
+    <section class="mb-4">
+        <h3 class="mb-3">CliQ payment demo</h3>
+        <p>This is a simulation. No money is sent, and this page does not connect to JoPACC.</p>
+
+        <div class="d-flex flex-column align-items-start gap-2 mb-3">
+            <label for="test-number">Test mobile number</label>
+            <input id="test-number" type="tel" inputmode="numeric" maxlength="10"
+                autocomplete="off" (input)="setTestNumber($any($event.target).value)">
+            <small>0790000001 = demo success · 0790000000 = demo failure</small>
+            <button type="button" (click)="simulatePayment()">Try demo payment</button>
+        </div>
+
+        @if (paymentMessage()) {
+            <p role="status">{{ paymentMessage() }}</p>
+        }
+    </section>
+
+    <a routerLink="/cart">Back to Cart</a>
+}

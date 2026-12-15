@@ -1,0 +1,47 @@
+<h2 class="mb-4">Product Details</h2>
+
+@if (product(); as product) {
+
+  <div>
+
+    <img class="d-block mb-3" [src]="product.image" [alt]="product.name">
+
+    <h3>{{ product.name }}</h3>
+
+    <p>Description: {{ product.description }}</p>
+
+    <p>Category: {{ product.category }}</p>
+
+    <p>Color: {{ product.color }}</p>
+
+    <p>Price: {{ product.price }} JOD</p>
+
+    @if (product.isAvailable) {
+      <p>In Stock</p>
+    } @else {
+      <p>Out of Stock</p>
+    }
+
+    @if (product.discount > 0) {
+      <p>Discount: {{ product.discount }}%</p>
+
+      <p>Final Price:
+        {{ product.price - (product.price * product.discount / 100) }} JOD
+      </p>
+
+    } @else {
+      <p>No Discount</p>
+    }
+
+    <button class="me-3" type="button" [disabled]="!product.isAvailable" (click)="addToCart(product)">
+      Add to Cart
+    </button>
+
+    <a class="me-3" routerLink="/cart">View Cart</a>
+    <a routerLink="/products">Back to Products</a>
+
+  </div>
+
+}
+
+

@@ -1,0 +1,561 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+    <title>Wusool | الدفع والاشتراكات</title>
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                background: #f4f7fc;
+                color: #17243d;
+                font-family: Tahoma, Arial, sans-serif;
+            }
+
+            .header {
+                background: #142b50;
+                color: white;
+                padding: 22px 7%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .brand {
+                font-size: 28px;
+                font-weight: bold;
+            }
+
+            .sandbox {
+                background: #fef0c7;
+                color: #845b00;
+                padding: 9px 14px;
+                border-radius: 24px;
+                font-size: 12px;
+            }
+
+            .container {
+                max-width: 1120px;
+                margin: 45px auto;
+                padding: 0 20px;
+            }
+
+            .subtitle {
+                color: #78869a;
+                line-height: 1.8;
+            }
+
+            .plans {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+                margin: 28px 0;
+            }
+
+            .plan {
+                border: 2px solid #e2e8f2;
+                border-radius: 17px;
+                background: white;
+                padding: 23px;
+                cursor: pointer;
+                text-align: right;
+                font: inherit;
+                color: inherit;
+                transition: .2s;
+            }
+
+                .plan:hover {
+                    border-color: #9bb5ef;
+                }
+
+                .plan.selected {
+                    border-color: #2962df;
+                    background: #f0f5ff;
+                    box-shadow: 0 5px 20px #2962df15;
+                }
+
+            .plan-name {
+                font-size: 19px;
+                font-weight: bold;
+            }
+
+            .price {
+                font-size: 31px;
+                font-weight: bold;
+                margin: 18px 0 5px;
+                color: #1745b8;
+            }
+
+            .small {
+                font-size: 13px;
+                color: #79869c;
+            }
+
+            .plan-desc {
+                font-size: 13px;
+                color: #64748b;
+                margin-top: 16px;
+                line-height: 1.9;
+            }
+
+            .layout {
+                display: grid;
+                grid-template-columns: 1.5fr 1fr;
+                gap: 22px;
+                align-items: start;
+            }
+
+            .card {
+                background: white;
+                border-radius: 18px;
+                padding: 28px;
+                box-shadow: 0 8px 30px #142b500e;
+            }
+
+            .method {
+                border: 2px solid #2861dc;
+                background: #f2f6ff;
+                padding: 22px;
+                border-radius: 14px;
+                margin-top: 18px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .method-name {
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+            .method.disabled {
+                border-color: #e3e8f1;
+                background: #f8fafc;
+                opacity: .65;
+            }
+
+            .row {
+                display: flex;
+                justify-content: space-between;
+                gap: 15px;
+                padding: 16px 0;
+                border-bottom: 1px solid #ecf0f5;
+            }
+
+            .total {
+                font-size: 27px;
+                font-weight: bold;
+                color: #2355ca;
+            }
+
+            .button {
+                width: 100%;
+                margin-top: 25px;
+                padding: 17px;
+                border: none;
+                border-radius: 12px;
+                background: #285ee0;
+                color: white;
+                font-size: 17px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+                .button:hover {
+                    background: #1647b9;
+                }
+
+                .button:disabled {
+                    opacity: .55;
+                    cursor: wait;
+                }
+
+            .secondary {
+                background: white;
+                color: #2556ca;
+                border: 1px solid #cbd7ef;
+            }
+
+                .secondary:hover {
+                    background: #f2f6ff;
+                }
+
+            .notice {
+                background: #fff6e4;
+                color: #805b17;
+                padding: 15px;
+                border-radius: 12px;
+                line-height: 1.8;
+                margin-top: 20px;
+                font-size: 13px;
+            }
+
+            .result {
+                display: none;
+                margin-top: 23px;
+                background: #edf6ff;
+                border-radius: 12px;
+                padding: 20px;
+                line-height: 2;
+                overflow-wrap: anywhere;
+                white-space: pre-line;
+            }
+
+                .result.error {
+                    background: #fff0f0;
+                    color: #a32121;
+                }
+
+            .terms {
+                display: flex;
+                align-items: start;
+                gap: 9px;
+                margin-top: 22px;
+                line-height: 1.7;
+                font-size: 13px;
+                color: #56657b;
+            }
+
+                .terms input {
+                    margin-top: 5px;
+                }
+
+            [hidden] {
+                display: none !important;
+            }
+
+            @@media (max-width: 760px) {
+                .plans {
+                    grid-template-columns: 1fr;
+                }
+
+                .layout {
+                    grid-template-columns: 1fr;
+                }
+
+                .container {
+                    margin-top: 25px;
+                }
+
+                .header {
+                    padding: 18px 20px;
+                }
+            }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="brand">Wusool</div>
+        <div class="sandbox">Sandbox / Test Mode</div>
+    </header>
+
+    <main class="container">
+        <h1>اختر خطة اشتراك شركتك</h1>
+        <p class="subtitle">
+            اختر خطة الاشتراك المناسبة، ثم تابع عملية
+            الدفع التجريبية من خلال JoPACC.
+        </p>
+
+        <h2>1. خطط الاشتراك</h2>
+
+        <div class="plans">
+            <button class="plan" type="button"
+                    data-plan="basic" data-price="25"
+                    aria-pressed="false">
+                <div class="plan-name">Basic</div>
+                <div class="price">25 JOD</div>
+                <div class="small">شهريًا</div>
+                <div class="plan-desc">
+                    خطة اشتراك أساسية للشركات.
+                </div>
+            </button>
+
+            <button class="plan selected" type="button"
+                    data-plan="pro" data-price="50"
+                    aria-pressed="true">
+                <div class="plan-name">Professional</div>
+                <div class="price">50 JOD</div>
+                <div class="small">شهريًا</div>
+                <div class="plan-desc">
+                    خطة اشتراك احترافية للشركات.
+                </div>
+            </button>
+
+            <button class="plan" type="button"
+                    data-plan="business" data-price="100"
+                    aria-pressed="false">
+                <div class="plan-name">Business</div>
+                <div class="price">100 JOD</div>
+                <div class="small">شهريًا</div>
+                <div class="plan-desc">
+                    خطة اشتراك متقدمة للشركات.
+                </div>
+            </button>
+        </div>
+
+        <div class="layout">
+            <section class="card">
+                <h2>2. طريقة الدفع</h2>
+
+                <div class="method">
+                    <div>
+                        <div class="method-name">CliQ - كليك</div>
+                        <p class="small">
+                            JoPACC Sandbox Payment Initiation
+                        </p>
+                    </div>
+                    <strong>✓</strong>
+                </div>
+
+                <div class="method disabled">
+                    <div>
+                        <div class="method-name">
+                            Visa / Mastercard
+                        </div>
+                        <p class="small">
+                            غير متاحة حاليًا - تتطلب مزوّد بطاقات
+                        </p>
+                    </div>
+                    <span>💳</span>
+                </div>
+
+                <div class="notice">
+                    هذا اختبار Sandbox فقط. لن تُخصم
+                    أموال حقيقية، ولن يتم تفعيل أي اشتراك
+                    بمجرد قبول طلب الدفع.
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" id="acceptTerms" />
+                    <span>
+                        أفهم أن العملية تجريبية وأن
+                        Accepted ليست إثباتًا لتسوية الدفع.
+                    </span>
+                </label>
+
+                @Html.AntiForgeryToken()
+
+                <button class="button" id="payButton"
+                        type="button" disabled>
+                    إرسال طلب دفع CliQ تجريبي
+                </button>
+
+                <div class="result" id="result"
+                     role="status" aria-live="polite"></div>
+
+                <button id="statusButton"
+                        type="button"
+                        class="button secondary" hidden>
+                    الاستعلام عن حالة الدفع
+                </button>
+            </section>
+
+            <aside class="card">
+                <h2>ملخص الاشتراك</h2>
+
+                <div class="row">
+                    <span>الخطة</span>
+                    <strong id="planName">Professional</strong>
+                </div>
+
+                <div class="row">
+                    <span>المدة</span>
+                    <strong>شهر واحد - تجريبي</strong>
+                </div>
+
+                <div class="row">
+                    <span>طريقة الدفع</span>
+                    <strong>CliQ</strong>
+                </div>
+
+                <div class="row">
+                    <span>سعر الخطة</span>
+                    <strong id="planPrice">50.00 JOD</strong>
+                </div>
+
+                <div class="row">
+                    <strong>المجموع</strong>
+                    <span class="total" id="total">
+                        50.00 JOD
+                    </span>
+                </div>
+
+                <p class="small">
+                    الأسعار توضيحية لاختبار Sandbox،
+                    وليست أسعار الاشتراكات المعتمدة.
+                </p>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+            const plans = {
+                basic: { name: "Basic", price: 25 },
+                pro: { name: "Professional", price: 50 },
+                business: { name: "Business", price: 100 }
+            };
+
+            let selectedPlan = "pro";
+            let messageId = null;
+            let busy = false;
+            let submitted = false;
+
+            const payButton = document.getElementById("payButton");
+            const statusButton = document.getElementById("statusButton");
+            const resultBox = document.getElementById("result");
+            const acceptTerms = document.getElementById("acceptTerms");
+
+            const antiForgeryToken = document.querySelector(
+                'input[name="__RequestVerificationToken"]'
+            ).value;
+
+            function updateButton() {
+                payButton.disabled =
+                    busy || submitted || !acceptTerms.checked;
+            }
+
+            function showResult(message, isError = false) {
+                resultBox.style.display = "block";
+                resultBox.classList.toggle("error", isError);
+                resultBox.textContent = message;
+            }
+
+            document.querySelectorAll(".plan").forEach(button => {
+                button.addEventListener("click", () => {
+                    if (busy) return;
+
+                    selectedPlan = button.dataset.plan;
+                    const plan = plans[selectedPlan];
+
+                    document.querySelectorAll(".plan").forEach(p => {
+                        const selected =
+                            p.dataset.plan === selectedPlan;
+
+                        p.classList.toggle("selected", selected);
+                        p.setAttribute("aria-pressed", String(selected));
+                    });
+
+                    document.getElementById("planName")
+                        .textContent = plan.name;
+
+                    document.getElementById("planPrice")
+                        .textContent = plan.price.toFixed(2) + " JOD";
+
+                    document.getElementById("total")
+                        .textContent = plan.price.toFixed(2) + " JOD";
+
+                    messageId = null;
+                    submitted = false;
+                    statusButton.hidden = true;
+                    resultBox.style.display = "none";
+                    updateButton();
+                });
+            });
+
+            acceptTerms.addEventListener("change", updateButton);
+
+            payButton.addEventListener("click", async () => {
+                if (busy || submitted || !acceptTerms.checked)
+                    return;
+
+                busy = true;
+                updateButton();
+                payButton.textContent = "جارٍ الاتصال بـ JoPACC...";
+
+                try {
+                    const response = await fetch("/checkout/start", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": antiForgeryToken
+                        },
+                        body: JSON.stringify({
+                            planId: selectedPlan
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            data.details || data.error ||
+                            "تعذر إنشاء طلب الدفع"
+                        );
+                    }
+
+                    messageId = data.messageId;
+                    submitted = true;
+
+                    showResult(
+                        "تم إرسال طلب الدفع إلى Sandbox.\n" +
+                        "الخطة: " + data.plan + "\n" +
+                        "المبلغ: " + data.amount + " JOD\n" +
+                        "الحالة: " + data.status + "\n" +
+                        "Message ID: " + data.messageId + "\n" +
+                        "Instruction ID: " + (data.instructionId || "-") +
+                        "\nلم يتم إثبات تسوية المبلغ."
+                    );
+
+                    statusButton.hidden = !messageId;
+                } catch (error) {
+                    showResult(
+                        "فشل طلب الدفع:\n" + error.message,
+                        true
+                    );
+                } finally {
+                    busy = false;
+                    payButton.textContent =
+                        "إرسال طلب دفع CliQ تجريبي";
+                    updateButton();
+                }
+            });
+
+            statusButton.addEventListener("click", async () => {
+                if (!messageId) return;
+
+                statusButton.disabled = true;
+                statusButton.textContent = "جارٍ الاستعلام...";
+
+                try {
+                    const response = await fetch(
+                        "/checkout/status/" +
+                        encodeURIComponent(messageId)
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            data.error || "فشل الاستعلام"
+                        );
+                    }
+
+                    showResult(
+                        "حالة طلب الدفع:\n" +
+                        (data.totalResult || "Unknown") + "\n" +
+                        "Message ID: " + messageId + "\n" +
+                        "لا تعني هذه الحالة إتمام التسوية."
+                    );
+                } catch (error) {
+                    showResult(error.message, true);
+                } finally {
+                    statusButton.disabled = false;
+                    statusButton.textContent =
+                        "الاستعلام عن حالة الدفع";
+                }
+            });
+
+            updateButton();
+    </script>
+</body>
+</html>
